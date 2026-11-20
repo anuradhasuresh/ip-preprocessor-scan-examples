@@ -2,7 +2,7 @@
 
 Portable synthetic inputs, opt-in installed binaries, and real public-project snapshots for exercising
 an IP-admission preprocessor. Tracked files contain no scanner implementation,
-private SDK dependency, copied product source, credentials, or generated binaries.
+private SDK dependency, proprietary product source, credentials, or locally built binaries.
 
 Ownership and origin declarations in the synthetic fixtures are deliberately fabricated
 test data. They are not verified ownership statements or evidence of a real
@@ -36,6 +36,20 @@ The script refuses to overwrite an existing output directory. Choose a new
 `-OutputDirectory` when repeating preparation.
 
 ## Run a scan
+
+For a standalone signed PowerShell test, scan **[`fixtures/signed-powershell`](fixtures/signed-powershell)**
+directly; no preparation is needed. Its only file, `sample.ps1`, is an unmodified copy of the
+[published .NET installer](https://dot.net/v1/dotnet-install.ps1) ([upstream MIT license](third-party-licenses/dotnet-MIT.txt)).
+SHA-256: `e8b873e18a81e5c4cd8ab69d84dac8fead291d50b3c44633cd7fddad709a13d6`.
+Verify it without executing it. With an approved signer and no exact-file exemption, the expected
+result is a signed-script admission block. Scan this folder rather than the repository root to
+exclude the independent IP signals in the other fixtures.
+
+For a filename-independent binary test, scan **[`fixtures/disguised-binary`](fixtures/disguised-binary)**.
+`sample.dat` is [Roslyn's test analyzer DLL](https://github.com/dotnet/roslyn/blob/5f7bf52d6015ff8986375f1f7a86edfcfaafed9d/src/Workspaces/CoreTest/Resources/Microsoft.CodeAnalysis.TestAnalyzerReference.dll.v1)
+with only its filename changed ([upstream MIT license](third-party-licenses/dotnet-MIT.txt)).
+SHA-256: `0a8042b807bca061f841f3c047896fa926eac406d17d40d6a86c7595fc23cc31`.
+Expect managed Windows PE recognition (`ManagedPe`), not necessarily a Microsoft signer or an admission block.
 
 Use your scanner's supported directory or bundle input:
 
